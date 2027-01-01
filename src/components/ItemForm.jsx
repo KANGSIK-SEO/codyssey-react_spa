@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+/** 등록·수정이 함께 쓰는 입력 폼. 제목이 있으면 onSubmit으로 값을 넘긴다. */
 export default function ItemForm({ initial, onSubmit, submitting }) {
   const [title, setTitle] = useState(initial?.title || "");
   const [body, setBody] = useState(initial?.body || "");
@@ -20,7 +21,12 @@ export default function ItemForm({ initial, onSubmit, submitting }) {
       {errors.title && <div className="err">{errors.title}</div>}
 
       <label>내용</label>
-      <textarea rows={6} value={body} onChange={(e) => setBody(e.target.value)} disabled={submitting} />
+      <textarea
+        rows={6}
+        value={body}
+        onChange={(e) => setBody(e.target.value)}
+        disabled={submitting}
+      />
 
       <div style={{ marginTop: "1em" }}>
         <button type="submit" className="btn primary" disabled={submitting}>

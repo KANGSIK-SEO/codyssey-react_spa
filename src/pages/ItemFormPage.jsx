@@ -5,6 +5,7 @@ import Loading from "../components/Loading.jsx";
 import ErrorState from "../components/ErrorState.jsx";
 import { itemsApi, useItemDetail } from "../hooks/useItems.js";
 
+/** 등록(mode="create")과 수정(mode="edit")을 함께 맡는 페이지. 저장하면 상세로 이동한다. */
 export default function ItemFormPage({ mode }) {
   const { id } = useParams();
   const nav = useNavigate();
@@ -17,7 +18,8 @@ export default function ItemFormPage({ mode }) {
   if (mode === "edit" && !data) return <p>해당 데이터를 찾을 수 없습니다.</p>;
 
   const onSubmit = async (values) => {
-    setSubmitting(true); setSubmitError(null);
+    setSubmitting(true);
+    setSubmitError(null);
     try {
       if (mode === "create") {
         const created = await itemsApi.create(values);

@@ -10,15 +10,20 @@ export function useItems() {
   const [error, setError] = useState(null);
 
   const fetchItems = useCallback(async () => {
-    setLoading(true); setError(null);
-    const { data, error } = await supabase.from(TABLE)
-      .select("*").order("created_at", { ascending: false });
+    setLoading(true);
+    setError(null);
+    const { data, error } = await supabase
+      .from(TABLE)
+      .select("*")
+      .order("created_at", { ascending: false });
     if (error) setError(error.message);
     else setData(data || []);
     setLoading(false);
   }, []);
 
-  useEffect(() => { fetchItems(); }, [fetchItems]);
+  useEffect(() => {
+    fetchItems();
+  }, [fetchItems]);
 
   return { data, loading, error, refetch: fetchItems };
 }
@@ -33,15 +38,17 @@ export function useItemDetail(id) {
     if (!id) return;
     let alive = true;
     (async () => {
-      setLoading(true); setError(null);
-      const { data, error } = await supabase.from(TABLE)
-        .select("*").eq("id", id).maybeSingle();
+      setLoading(true);
+      setError(null);
+      const { data, error } = await supabase.from(TABLE).select("*").eq("id", id).maybeSingle();
       if (!alive) return;
       if (error) setError(error.message);
       else setData(data);
       setLoading(false);
     })();
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+    };
   }, [id]);
 
   return { data, loading, error };
@@ -50,14 +57,17 @@ export function useItemDetail(id) {
 /** 등록/수정/삭제 — 호출 헬퍼. */
 export const itemsApi = {
   async create({ title, body }) {
-    const { data, error } = await supabase.from(TABLE)
-      .insert({ title, body }).select().single();
+    const { data, error } = await supabase.from(TABLE).insert({ title, body }).select().single();
     if (error) throw error;
     return data;
   },
   async update(id, { title, body }) {
-    const { data, error } = await supabase.from(TABLE)
-      .update({ title, body }).eq("id", id).select().single();
+    const { data, error } = await supabase
+      .from(TABLE)
+      .update({ title, body })
+      .eq("id", id)
+      .select()
+      .single();
     if (error) throw error;
     return data;
   },
